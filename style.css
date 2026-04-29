@@ -1,0 +1,274 @@
+/* ===========================
+   HandCoach — CSS Bleu Royal
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Variables ── */
+:root {
+  --royal: #1A3A8F;
+  --royal-deep: #0F2260;
+  --royal-mid: #2549B0;
+  --gold: #E8C547;
+  --gold-light: #F5DC80;
+  --white: #FAFBFF;
+  --off-white: #EEF1FB;
+  --text: #0D1A4A;
+  --text-light: #5A6A99;
+  --radius: 18px;
+  --shadow: 0 8px 32px rgba(26, 58, 143, 0.15);
+  --shadow-lg: 0 20px 60px rgba(26, 58, 143, 0.22);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--off-white);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── Banner / Hero ── */
+.banner {
+  background: linear-gradient(135deg, var(--royal-deep) 0%, var(--royal) 55%, var(--royal-mid) 100%);
+  position: relative;
+  padding: 6rem 0 5rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Motif géométrique discret en fond */
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(232,197,71,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,0.07) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Cercle décoratif */
+.banner::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 2px solid rgba(232,197,71,0.2);
+  pointer-events: none;
+}
+
+.banner .container {
+  position: relative;
+  z-index: 1;
+}
+
+.banner h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  animation: fadeUp 0.8s ease both;
+}
+
+.banner h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  margin-top: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+/* ── Bouton principal ── */
+.btn-yellow {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.9rem 2.4rem;
+  background: var(--gold);
+  color: var(--royal-deep);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(232,197,71,0.4);
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-yellow:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(232,197,71,0.55);
+}
+
+/* ── Section principale ── */
+.container > h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--royal-deep);
+  margin-top: 4rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Ligne décorative sous les titres */
+.container > h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin-top: 0.5rem;
+}
+
+/* ── Profil ── */
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  margin-top: 0.3rem;
+  margin-bottom: 1.8rem;
+  text-transform: uppercase;
+}
+
+.avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--royal);
+  box-shadow: 0 0 0 6px rgba(26,58,143,0.12), var(--shadow);
+  margin-bottom: 3.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 8px rgba(26,58,143,0.16), var(--shadow-lg);
+}
+
+/* ── Cards ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.6rem;
+  margin-top: 2rem;
+  padding-bottom: 5rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--royal), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+.card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--royal-deep);
+  padding: 1.1rem 1.3rem 1.3rem;
+  letter-spacing: 0.01em;
+}
+
+/* ── Animation ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .banner {
+    padding: 4rem 0 3.5rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .card img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 400px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
